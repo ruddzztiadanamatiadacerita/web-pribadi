@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = await getCollection('projects');
+---
+
+<BaseLayout title="Portofolio & Karya — ruddzz.my.id" description="Daftar karya, bahan ajar, dan proyek yang pernah dikerjakan.">
+  <div class="space-y-2">
+    <h1 class="text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">
+      Portofolio &amp; Karya
+    </h1>
+    <p class="text-stone-600 dark:text-stone-400">
+      Beberapa proyek, modul ajar, dan inisiatif yang pernah saya kerjakan.
+    </p>
+  </div>
+
+  <div class="mt-8 grid gap-5">
+    {projects.map(async (project) => {
+      const { Content } = await render(project);
+      return (
+        <article class="rounded-xl border border-stone-200/90 bg-white/60 p-6 dark:border-stone-800 dark:bg-stone-900/40">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
+            <span class="font-medium text-stone-700 dark:text-stone-300">{project.data.role}</span>
+            <span>{project.data.year}</span>
+          </div>
+
+          <h2 class="mt-2 text-xl font-semibold text-stone-900 dark:text-stone-100">
+            {project.data.title}
+          </h2>
+
+          <p class="mt-2 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+            {project.data.description}
+          </p>
+
+          <div class="prose prose-sm prose-stone mt-3 max-w-none dark:prose-invert">
+            <Content />
+          </div>
+
+          <div class="mt-5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-1.5">
+              {project.data.tags.map((tag) => (
+                <span class="rounded bg-stone-100 px-2.5 py-0.5 text-xs text-stone-600 dark:bg-stone-800 dark:text-stone-400">
+                  {tag}
+                </span>
+              ))}
+            </div>
+
+            {project.data.link && (
+              <a
+                href={project.data.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-sm font-medium text-stone-800 underline decoration-stone-400 underline-offset-4 hover:text-stone-600 dark:text-stone-200"
+              >
+                Kunjungi →
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</BaseLayout>

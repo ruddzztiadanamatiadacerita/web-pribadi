@@ -1,0 +1,36 @@
+{
+  "siteName": "ruddzz.my.id",
+  "brandInitial": "R",
+  "heroBadge": "ANTARA ADA DAN TIADA",
+  "heroGreeting": "Halo, saya",
+  "heroName": "Ruddzz",
+  "heroBio": "Seorang guru yang suka mencatat isi kepala—mulai dari pengalaman mengajar, tips & trik praktis, hingga refleksi ringan seputar kehidupan beragama dan bersosial di masyarakat.",
+  "pillars": [
+    {
+      "title": "Pembelajaran",
+      "desc": "Catatan dari ruang kelas, strategi mengajar, dan refleksi dunia pendidikan.",
+      "color": "emerald"
+    },
+    {
+      "title": "Tips & Trik",
+      "desc": "Hal-hal praktis seputar teknologi, produktivitas, dan pemecahan masalah harian.",
+      "color": "amber"
+    },
+    {
+      "title": "Sosial & Agama",
+      "desc": "Berbagi sudut pandang positif dalam beragama, adab, dan bermasyarakat.",
+      "color": "sky"
+    }
+  ],
+  "aboutTitle": "Tentang Saya",
+  "aboutSubtitle": "Mengenal lebih dekat siapa di balik ruddzz.my.id.",
+  "aboutIntro": "Halo! Selamat datang di ruang pribadi saya. Sehari-hari saya beraktivitas sebagai seorang guru yang senang belajar hal baru, terutama di dunia teknologi, pendidikan, dan pengembangan diri.",
+  "aboutMission": "Website ini saya buat sebagai wadah untuk mendokumentasikan isi kepala—supaya ilmu yang dipelajari tidak menguap begitu saja, sekaligus bisa bermanfaat untuk siswa, rekan guru, maupun pembaca umum.",
+  "social": {
+    "email": "",
+    "github": "",
+    "instagram": "",
+    "youtube": ""
+  },
+  "footerText": "Berbagi ilmu, pengalaman, dan kebaikan."
+}

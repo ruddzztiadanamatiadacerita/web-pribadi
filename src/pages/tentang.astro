@@ -1,0 +1,60 @@
+---
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const profileEntry = await getEntry('settings', 'profile');
+const site = profileEntry!.data;
+
+const socialLinks = [
+  { label: 'Email', value: site.social.email, href: site.social.email ? `mailto:${site.social.email}` : '' },
+  { label: 'GitHub', value: site.social.github, href: site.social.github },
+  { label: 'Instagram', value: site.social.instagram, href: site.social.instagram },
+  { label: 'YouTube', value: site.social.youtube, href: site.social.youtube },
+].filter((item) => item.value && item.value.trim().length > 0);
+---
+
+<BaseLayout title={`${site.aboutTitle} — ${site.siteName}`} description={site.aboutSubtitle}>
+  <div class="mx-auto max-w-2xl space-y-8">
+    <div>
+      <h1 class="text-3xl font-extrabold tracking-tight text-stone-900 dark:text-stone-50">
+        {site.aboutTitle}
+      </h1>
+      <p class="mt-2 text-stone-600 dark:text-stone-400">
+        {site.aboutSubtitle}
+      </p>
+    </div>
+
+    <div class="prose prose-stone max-w-none dark:prose-invert">
+      <p>{site.aboutIntro}</p>
+      <p>{site.aboutMission}</p>
+
+      <h2>Apa yang Biasa Saya Bagikan?</h2>
+      <ul>
+        {site.pillars.map((pillar) => (
+          <li>
+            <strong>{pillar.title}:</strong> {pillar.desc}
+          </li>
+        ))}
+      </ul>
+
+      <h2>Mari Terhubung</h2>
+      {socialLinks.length > 0 ? (
+        <ul>
+          {socialLinks.map((item) => (
+            <li>
+              <strong>{item.label}:</strong>{' '}
+              <a href={item.href} target="_blank" rel="noopener noreferrer">
+                {item.value}
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>
+          Tautan kontak &amp; media sosial dapat diisi langsung melalui menu{' '}
+          <strong>Pengaturan Web &amp; Landing Page</strong> di <a href="/admin/">Panel Admin</a>.
+        </p>
+      )}
+    </div>
+  </div>
+</BaseLayout>

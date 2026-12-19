@@ -1,0 +1,73 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const formattedDate = post.data.pubDate.toLocaleDateString('id-ID', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
+---
+
+<BaseLayout title={`${post.data.title} — ruddzz.my.id`} description={post.data.description}>
+  <article class="mx-auto max-w-2xl">
+    <a
+      href="/tulisan"
+      class="inline-flex items-center gap-1.5 text-sm text-stone-500 transition-colors hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
+    >
+      ← Kembali ke tulisan
+    </a>
+
+    <header class="mt-8 border-b border-stone-200/80 pb-6 dark:border-stone-800/80">
+      <div class="flex flex-wrap items-center gap-2 text-xs text-stone-500 dark:text-stone-400">
+        <time datetime={post.data.pubDate.toISOString()}>{formattedDate}</time>
+        <span>·</span>
+        <span class="font-medium text-stone-700 dark:text-stone-300">{post.data.category}</span>
+      </div>
+
+      <h1 class="mt-4 text-2xl font-semibold leading-tight tracking-tight text-stone-900 sm:text-4xl dark:text-stone-50">
+        {post.data.title}
+      </h1>
+
+      <p class="mt-3 text-base leading-relaxed text-stone-600 dark:text-stone-400">
+        {post.data.description}
+      </p>
+    </header>
+
+    {post.data.coverImage && (
+      <figure class="mt-8 overflow-hidden rounded-xl border border-stone-200/80 dark:border-stone-800/80">
+        <img
+          src={post.data.coverImage}
+          alt={post.data.title}
+          class="w-full object-cover"
+          loading="lazy"
+        />
+      </figure>
+    )}
+
+    <div class="prose prose-stone mt-8 max-w-none prose-headings:font-semibold prose-a:underline prose-a:decoration-stone-400 prose-a:underline-offset-4 prose-img:rounded-xl dark:prose-invert">
+      <Content />
+    </div>
+
+    {post.data.tags.length > 0 && (
+      <footer class="mt-10 border-t border-stone-200/80 pt-6 dark:border-stone-800/80">
+        <div class="flex flex-wrap gap-2 text-xs text-stone-500 dark:text-stone-400">
+          {post.data.tags.map((tag) => (
+            <span>#{tag}</span>
+          ))}
+        </div>
+      </footer>
+    )}
+  </article>
+</BaseLayout>

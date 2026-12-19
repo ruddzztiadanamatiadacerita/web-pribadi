@@ -1,0 +1,82 @@
+backend:
+  name: github
+  repo: ruddzztiadanamatiadacerita/web-pribadi
+  branch: main
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "settings"
+    label: "Pengaturan Web & Landing Page"
+    files:
+      - name: "profile"
+        label: "Profil, Hero & Tentang Saya"
+        file: "src/content/settings/profile.json"
+        fields:
+          - { label: "Nama Website / Domain", name: "siteName", widget: "string", default: "ruddzz.my.id" }
+          - { label: "Inisial Logo (1 huruf)", name: "brandInitial", widget: "string", default: "R" }
+          - { label: "Badge Atas (Hero)", name: "heroBadge", widget: "string" }
+          - { label: "Kata Sapaan (Hero)", name: "heroGreeting", widget: "string", default: "Halo, saya" }
+          - { label: "Nama Panggilan (Hero)", name: "heroName", widget: "string", default: "Ruddzz" }
+          - { label: "Deskripsi Singkat (Hero)", name: "heroBio", widget: "text" }
+          - label: "3 Pilar Topik (Landing Page)"
+            name: "pillars"
+            widget: "list"
+            max: 3
+            min: 1
+            fields:
+              - { label: "Judul Topik", name: "title", widget: "string" }
+              - { label: "Deskripsi Singkat", name: "desc", widget: "text" }
+              - label: "Warna Badge"
+                name: "color"
+                widget: "select"
+                options: ["emerald", "amber", "sky"]
+                default: "emerald"
+          - { label: "Judul Halaman Tentang", name: "aboutTitle", widget: "string", default: "Tentang Saya" }
+          - { label: "Subjudul Halaman Tentang", name: "aboutSubtitle", widget: "string" }
+          - { label: "Paragraf Pembuka (Tentang)", name: "aboutIntro", widget: "text" }
+          - { label: "Paragraf Misi (Tentang)", name: "aboutMission", widget: "text" }
+          - label: "Kontak & Media Sosial"
+            name: "social"
+            widget: "object"
+            fields:
+              - { label: "Email", name: "email", widget: "string", required: false }
+              - { label: "GitHub URL", name: "github", widget: "string", required: false }
+              - { label: "Instagram URL", name: "instagram", widget: "string", required: false }
+              - { label: "YouTube URL", name: "youtube", widget: "string", required: false }
+          - { label: "Teks Footer", name: "footerText", widget: "string" }
+
+  - name: "posts"
+    label: "Tulisan & Catatan"
+    folder: "src/content/posts"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Judul", name: "title", widget: "string" }
+      - { label: "Ringkasan", name: "description", widget: "text" }
+      - { label: "Tanggal Terbit", name: "pubDate", widget: "datetime", date_format: "YYYY-MM-DD", time_format: false }
+      - label: "Kategori"
+        name: "category"
+        widget: "select"
+        options: ["Pembelajaran", "Tips & Trik", "Sosial & Agama"]
+        default: "Pembelajaran"
+      - { label: "Gambar Sampul (Opsional)", name: "coverImage", widget: "image", required: false }
+      - { label: "Tag", name: "tags", widget: "list", default: [] }
+      - { label: "Draft (sembunyikan sementara)", name: "draft", widget: "boolean", default: false }
+      - { label: "Isi Tulisan", name: "body", widget: "markdown" }
+
+  - name: "projects"
+    label: "Portofolio & Karya"
+    folder: "src/content/projects"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Nama Karya / Proyek", name: "title", widget: "string" }
+      - { label: "Deskripsi Singkat", name: "description", widget: "text" }
+      - { label: "Tahun", name: "year", widget: "string", default: "2026" }
+      - { label: "Peran", name: "role", widget: "string", default: "Pendidik & Pengembang" }
+      - { label: "Tag / Teknologi", name: "tags", widget: "list", default: [] }
+      - { label: "Tautan (Opsional)", name: "link", widget: "string", required: false }
+      - { label: "Tampilkan di Beranda", name: "featured", widget: "boolean", default: true }
+      - { label: "Detail Karya", name: "body", widget: "markdown" }

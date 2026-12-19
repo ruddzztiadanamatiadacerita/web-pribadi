@@ -1,0 +1,116 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const categories = ['Semua', 'Pembelajaran', 'Tips & Trik', 'Sosial & Agama'];
+---
+
+<BaseLayout title="Tulisan & Catatan — ruddzz.my.id" description="Kumpulan tulisan tentang pembelajaran, tips & trik, serta refleksi sosial dan agama.">
+  <div class="space-y-2">
+    <h1 class="text-3xl font-semibold tracking-tight text-stone-900 dark:text-stone-50">
+      Tulisan &amp; Catatan
+    </h1>
+    <p class="text-stone-600 dark:text-stone-400">
+      Berbagi isi kepala seputar pembelajaran, tips praktis, dan hal-hal positif dalam kehidupan.
+    </p>
+  </div>
+
+  <!-- Filter & Search -->
+  <div class="mt-8 flex flex-col gap-4 border-b border-stone-200/80 pb-6 sm:flex-row sm:items-center sm:justify-between dark:border-stone-800/80">
+    <div id="category-filters" class="flex flex-wrap gap-2">
+      {categories.map((cat) => (
+        <button
+          type="button"
+          data-category={cat}
+          class:list={[
+            'filter-btn rounded-lg px-3 py-1.5 text-xs font-medium transition-colors',
+            cat === 'Semua'
+              ? 'bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900'
+              : 'border border-stone-200 text-stone-600 hover:border-stone-400 dark:border-stone-800 dark:text-stone-400 dark:hover:border-stone-600',
+          ]}
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <input
+      id="search-input"
+      type="search"
+      placeholder="Cari tulisan..."
+      class="w-full rounded-lg border border-stone-200 bg-white/80 px-3.5 py-1.5 text-sm text-stone-800 placeholder-stone-400 focus:border-stone-500 focus:outline-none sm:w-56 dark:border-stone-800 dark:bg-stone-900 dark:text-stone-100"
+    />
+  </div>
+
+  <!-- Posts List -->
+  <div id="posts-list" class="mt-2 divide-y divide-stone-200/80 dark:divide-stone-800/80">
+    {posts.map((post) => (
+      <div
+        class="post-item"
+        data-category={post.data.category}
+        data-search={`${post.data.title} ${post.data.description} ${post.data.tags.join(' ')}`.toLowerCase()}
+      >
+        <PostCard post={post} />
+      </div>
+    ))}
+  </div>
+
+  <p id="empty-state" class="mt-10 hidden text-center text-sm text-stone-500 dark:text-stone-400">
+    Belum ada tulisan yang cocok dengan pencarian atau kategori ini.
+  </p>
+
+  <script is:inline>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.post-item');
+    const searchInput = document.getElementById('search-input');
+    const emptyState = document.getElementById('empty-state');
+
+    const params = new URLSearchParams(window.location.search);
+    let activeCategory = params.get('kategori') || 'Semua';
+
+    function updateUI() {
+      const query = (searchInput?.value || '').trim().toLowerCase();
+      let visibleCount = 0;
+
+      buttons.forEach((btn) => {
+        const isSelected = btn.getAttribute('data-category') === activeCategory;
+        btn.className = isSelected
+          ? 'filter-btn rounded-lg px-3 py-1.5 text-xs font-medium transition-colors bg-stone-900 text-stone-50 dark:bg-stone-100 dark:text-stone-900'
+          : 'filter-btn rounded-lg px-3 py-1.5 text-xs font-medium transition-colors border border-stone-200 text-stone-600 hover:border-stone-400 dark:border-stone-800 dark:text-stone-400 dark:hover:border-stone-600';
+      });
+
+      items.forEach((item) => {
+        const cat = item.getAttribute('data-category');
+        const text = item.getAttribute('data-search') || '';
+        const matchCat = activeCategory === 'Semua' || cat === activeCategory;
+        const matchSearch = !query || text.includes(query);
+
+        if (matchCat && matchSearch) {
+          item.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          item.classList.add('hidden');
+        }
+      });
+
+      if (emptyState) {
+        emptyState.classList.toggle('hidden', visibleCount > 0);
+      }
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-category') || 'Semua';
+        updateUI();
+      });
+    });
+
+    searchInput?.addEventListener('input', updateUI);
+    updateUI();
+  </script>
+</BaseLayout>

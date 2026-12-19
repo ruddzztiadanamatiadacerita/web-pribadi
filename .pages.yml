@@ -1,0 +1,159 @@
+media:
+  input: public/images/uploads
+  output: /images/uploads
+
+content:
+  - name: profile
+    label: Pengaturan Web & Landing Page
+    type: file
+    path: src/content/settings/profile.json
+    fields:
+      - name: siteName
+        label: Nama Website / Domain
+        type: string
+      - name: brandInitial
+        label: Inisial Logo (1 huruf)
+        type: string
+      - name: heroBadge
+        label: Badge Atas (Hero)
+        type: string
+      - name: heroGreeting
+        label: Kata Sapaan (Hero)
+        type: string
+      - name: heroName
+        label: Nama Panggilan (Hero)
+        type: string
+      - name: heroBio
+        label: Deskripsi Singkat (Hero)
+        type: text
+      - name: pillars
+        label: 3 Pilar Topik (Landing Page)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Judul Topik
+            type: string
+          - name: desc
+            label: Deskripsi Singkat
+            type: text
+          - name: color
+            label: Warna Badge
+            type: select
+            options:
+              values: [emerald, amber, sky]
+      - name: aboutTitle
+        label: Judul Halaman Tentang
+        type: string
+      - name: aboutSubtitle
+        label: Subjudul Halaman Tentang
+        type: string
+      - name: aboutIntro
+        label: Paragraf Pembuka (Tentang)
+        type: text
+      - name: aboutMission
+        label: Paragraf Misi (Tentang)
+        type: text
+      - name: social
+        label: Kontak & Media Sosial
+        type: object
+        fields:
+          - name: email
+            label: Email
+            type: string
+          - name: github
+            label: GitHub URL
+            type: string
+          - name: instagram
+            label: Instagram URL
+            type: string
+          - name: youtube
+            label: YouTube URL
+            type: string
+      - name: footerText
+        label: Teks Footer
+        type: string
+
+  - name: posts
+    label: Tulisan & Catatan
+    type: collection
+    path: src/content/posts
+    view:
+      fields: [title, category, pubDate, draft]
+    fields:
+      - name: title
+        label: Judul
+        type: string
+        required: true
+      - name: description
+        label: Ringkasan
+        type: text
+        required: true
+      - name: pubDate
+        label: Tanggal Terbit
+        type: date
+        required: true
+      - name: category
+        label: Kategori
+        type: select
+        options:
+          values:
+            - Pembelajaran
+            - Tips & Trik
+            - Sosial & Agama
+        default: Pembelajaran
+      - name: coverImage
+        label: Gambar Sampul (Opsional)
+        type: image
+      - name: tags
+        label: Tag
+        type: string
+        list: true
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: body
+        label: Isi Tulisan
+        type: rich-text
+
+  - name: projects
+    label: Portofolio & Karya
+    type: collection
+    path: src/content/projects
+    view:
+      fields: [title, year, role, featured]
+    fields:
+      - name: title
+        label: Nama Karya
+        type: string
+        required: true
+      - name: description
+        label: Deskripsi Singkat
+        type: text
+        required: true
+      - name: year
+        label: Tahun
+        type: string
+        default: "2026"
+      - name: role
+        label: Peran
+        type: string
+        default: Pendidik & Pengembang
+      - name: coverImage
+        label: Gambar Sampul (Opsional)
+        type: image
+      - name: tags
+        label: Tag
+        type: string
+        list: true
+      - name: link
+        label: Tautan (Opsional)
+        type: string
+      - name: featured
+        label: Tampilkan di Beranda
+        type: boolean
+        default: true
+      - name: body
+        label: Detail Karya
+        type: rich-text
